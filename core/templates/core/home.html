@@ -1,0 +1,922 @@
+
+{% extends 'core/base.html' %}
+{% load static %}
+
+{% block title %}Siddhant Kumar Patel | AI Engineer{% endblock %}
+
+{% block content %}
+
+<!-- ================= NAVBAR ================= -->
+<nav class="max-w-7xl mx-auto px-6 py-6 flex items-center justify-between">
+
+    <a href="#home" class="text-xl font-extrabold tracking-tight">
+        Siddhant<span class="text-terracotta">.</span>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#home" class="hover:text-terracotta">Home</a>
+        <a href="#about" class="hover:text-terracotta">About</a>
+        <a href="#skills" class="hover:text-terracotta">Skills</a>
+        <a href="#projects" class="hover:text-terracotta">Projects</a>
+        <a href="#contact" class="hover:text-terracotta">Contact</a>
+    </div>
+
+    <a href="#contact"
+       class="bg-charcoal text-white px-5 py-3 rounded-full text-sm hover:bg-terracotta transition">
+        Let's Talk ↗
+    </a>
+
+</nav>
+
+
+<!-- ================= HERO SECTION ================= -->
+<section id="home" class="max-w-7xl mx-auto px-6 pt-20 pb-32">
+
+    <div class="max-w-4xl">
+
+        <div class="inline-flex items-center gap-2 bg-sage px-4 py-2 rounded-full text-sm mb-8">
+            <span class="w-2 h-2 bg-green-700 rounded-full"></span>
+            Open to Opportunities
+        </div>
+
+        <p class="text-terracotta font-semibold tracking-widest uppercase text-sm mb-5">
+            Hello, I'm Siddhant Kumar Patel
+        </p>
+
+        <h1 class="text-5xl md:text-7xl lg:text-8xl font-bold leading-tight tracking-tight">
+            Building the
+            <span class="text-terracotta">Future</span>
+            with AI.
+        </h1>
+
+        <p class="text-gray-600 text-lg md:text-xl leading-relaxed max-w-2xl mt-8">
+            AI Engineer passionate about building intelligent agents,
+            Generative AI applications, multi-agent systems and
+            real-world automation solutions.
+        </p>
+
+        <div class="flex flex-wrap gap-4 mt-10">
+
+            <a href="#projects"
+               class="bg-charcoal text-white px-8 py-4 rounded-full hover:bg-terracotta transition">
+                Explore My Work ↗
+            </a>
+
+            <a href="#contact"
+               class="border border-charcoal px-8 py-4 rounded-full hover:bg-sage transition">
+                Get In Touch
+            </a>
+
+            <!-- RESUME DOWNLOAD BUTTON -->
+            <a href="{% static 'core/files/resume.pdf' %}"
+               download="Siddhant_Kumar_Patel_Resume.pdf"
+               class="border border-charcoal px-8 py-4 rounded-full hover:bg-sage transition">
+                Download Resume ↓
+            </a>
+
+        </div>
+
+        <div class="flex flex-wrap gap-8 mt-16 pt-8 border-t border-gray-200">
+
+            <div>
+                <h3 class="text-3xl font-bold">AI</h3>
+                <p class="text-sm text-gray-500 mt-1">Engineering</p>
+            </div>
+
+            <div>
+                <h3 class="text-3xl font-bold">GenAI</h3>
+                <p class="text-sm text-gray-500 mt-1">Development</p>
+            </div>
+
+            <div>
+                <h3 class="text-3xl font-bold">RAG</h3>
+                <p class="text-sm text-gray-500 mt-1">Applications</p>
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= ABOUT SECTION ================= -->
+<section id="about" class="bg-sage py-24">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid md:grid-cols-2 gap-16 items-center">
+
+            <div>
+
+                <p class="text-terracotta uppercase tracking-widest font-semibold text-sm mb-4">
+                    About Me
+                </p>
+
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight">
+                    Turning Ideas Into
+                    <span class="text-terracotta">Intelligent Solutions.</span>
+                </h2>
+
+                <p class="text-gray-700 leading-relaxed mt-8">
+                    I'm Siddhant Kumar Patel, an AI Engineer and Computer
+                    Science graduate passionate about building practical
+                    AI-powered applications.
+                </p>
+
+                <p class="text-gray-700 leading-relaxed mt-5">
+                    My work focuses on Generative AI, Agentic AI,
+                    Multi-Agent Systems, Retrieval-Augmented Generation
+                    (RAG), and intelligent workflow automation.
+                </p>
+
+                <p class="text-gray-700 leading-relaxed mt-5">
+                    I enjoy transforming complex problems into useful
+                    applications using Python, LangChain, LangGraph,
+                    FastAPI and modern AI technologies.
+                </p>
+
+                <div class="mt-8">
+                    <a href="https://github.com/siddhant754962"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-block bg-charcoal text-white px-7 py-3 rounded-full hover:bg-terracotta transition">
+                        Explore GitHub ↗
+                    </a>
+                </div>
+
+            </div>
+
+
+            <!-- DYNAMIC EDUCATION -->
+            <div class="bg-ivory p-8 md:p-10 rounded-3xl">
+
+                <h3 class="text-2xl font-bold mb-8">
+                    Education & Background
+                </h3>
+
+                {% for item in education %}
+
+                <div class="border-l-2 border-terracotta pl-6 mb-8">
+
+                    <p class="text-terracotta text-sm font-semibold">
+                        {{ item.passing_year }}
+                    </p>
+
+                    <h4 class="text-xl font-bold mt-2">
+                        {{ item.degree }}
+                    </h4>
+
+                    <p class="text-gray-600 mt-2">
+                        {{ item.specialization }}
+                    </p>
+
+                    <p class="text-gray-600 mt-3">
+                        {{ item.institution }}
+                    </p>
+
+                    {% if item.description %}
+                    <p class="text-gray-600 mt-3 leading-relaxed">
+                        {{ item.description }}
+                    </p>
+                    {% endif %}
+
+                </div>
+
+                {% empty %}
+
+                <p class="text-gray-500">
+                    Education details will be added soon.
+                </p>
+
+                {% endfor %}
+
+
+                <div class="mt-10 pt-8 border-t border-gray-200">
+
+                    <h4 class="font-bold text-lg mb-4">
+                        Professional Focus
+                    </h4>
+
+                    <div class="flex flex-wrap gap-2">
+
+                        <span class="bg-sage px-4 py-2 rounded-full text-sm">
+                            Generative AI
+                        </span>
+
+                        <span class="bg-sage px-4 py-2 rounded-full text-sm">
+                            Agentic AI
+                        </span>
+
+                        <span class="bg-sage px-4 py-2 rounded-full text-sm">
+                            Machine Learning
+                        </span>
+
+                        <span class="bg-sage px-4 py-2 rounded-full text-sm">
+                            RAG Systems
+                        </span>
+
+                        <span class="bg-sage px-4 py-2 rounded-full text-sm">
+                            AI Automation
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DYNAMIC SKILLS SECTION ================= -->
+<section id="skills" class="py-24 bg-ivory">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="max-w-2xl mb-16">
+
+            <p class="text-terracotta uppercase tracking-widest font-semibold text-sm mb-4">
+                My Expertise
+            </p>
+
+            <h2 class="text-4xl md:text-5xl font-bold">
+                Technical Skills &
+                <span class="text-terracotta">Technologies.</span>
+            </h2>
+
+            <p class="text-gray-600 mt-5 leading-relaxed">
+                Technologies and tools I use to build intelligent applications,
+                AI-powered workflows and scalable backend systems.
+            </p>
+
+        </div>
+
+        {% regroup skills by category as skill_groups %}
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+
+            {% for group in skill_groups %}
+
+            <div class="bg-white border border-gray-100 p-8 rounded-2xl hover:shadow-lg transition">
+
+                <div class="w-12 h-12 bg-sage rounded-xl flex items-center justify-center text-2xl">
+
+                    {% if group.grouper == "Programming & Backend" %}
+                        🐍
+                    {% elif group.grouper == "Generative AI & LLMs" %}
+                        🤖
+                    {% elif group.grouper == "RAG & Vector Databases" %}
+                        🔍
+                    {% elif group.grouper == "Machine Learning" %}
+                        🧠
+                    {% elif group.grouper == "Automation & Integration" %}
+                        ⚙️
+                    {% else %}
+                        ☁️
+                    {% endif %}
+
+                </div>
+
+                <h3 class="text-xl font-bold mt-6 mb-4">
+                    {{ group.grouper }}
+                </h3>
+
+                <div class="flex flex-wrap gap-2">
+
+                    {% for skill in group.list %}
+
+                    <span class="bg-sage px-3 py-2 rounded-lg text-sm">
+                        {{ skill.name }}
+                    </span>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            {% empty %}
+
+            <p class="text-gray-500">
+                Skills will be added soon.
+            </p>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= DYNAMIC PROJECTS SECTION ================= -->
+<section id="projects" class="py-24 px-6 bg-ivory">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="mb-14">
+
+            <p class="text-terracotta font-semibold uppercase tracking-[3px] text-sm mb-3">
+                My Work
+            </p>
+
+            <h2 class="text-4xl md:text-5xl font-bold text-charcoal">
+                Featured Projects
+            </h2>
+
+            <p class="text-gray-600 mt-4 max-w-2xl">
+                Real-world applications built with AI, Generative AI,
+                Machine Learning and modern backend technologies.
+            </p>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-7">
+
+            {% for project in projects %}
+
+            <div class="bg-white rounded-2xl border border-gray-200 p-7 hover:shadow-lg hover:-translate-y-1 transition duration-300">
+
+                <div class="flex justify-between items-start gap-3 mb-5">
+
+                    {% if project.status == "completed" %}
+
+                    <span class="text-xs font-semibold px-3 py-2 rounded-full bg-green-100 text-green-700">
+                        Completed
+                    </span>
+
+                    {% else %}
+
+                    <span class="text-xs font-semibold px-3 py-2 rounded-full bg-orange-100 text-orange-700">
+                        In Development
+                    </span>
+
+                    {% endif %}
+
+
+                    {% if project.featured %}
+
+                    <span class="text-xs text-terracotta font-semibold">
+                        ★ Featured
+                    </span>
+
+                    {% endif %}
+
+                </div>
+
+
+                <h3 class="text-xl font-bold text-charcoal mb-2">
+                    {{ project.title }}
+                </h3>
+
+                <p class="text-terracotta text-sm font-medium mb-4">
+                    {{ project.subtitle }}
+                </p>
+
+                <p class="text-gray-600 text-sm leading-7 mb-5">
+                    {{ project.description }}
+                </p>
+
+
+                <div class="mb-6">
+
+                    <p class="text-xs uppercase tracking-wider text-gray-500 font-semibold mb-2">
+                        Technologies
+                    </p>
+
+                    <p class="text-sm text-charcoal bg-sage/40 rounded-xl p-3 leading-6">
+                        {{ project.technologies }}
+                    </p>
+
+                </div>
+
+
+                <div class="flex flex-wrap gap-4 text-sm font-semibold">
+
+                    {% if project.github_url %}
+
+                    <a href="{{ project.github_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="text-charcoal hover:text-terracotta transition">
+                        GitHub ↗
+                    </a>
+
+                    {% endif %}
+
+
+                    {% if project.live_url %}
+
+                    <a href="{{ project.live_url }}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="text-charcoal hover:text-terracotta transition">
+                        Live Demo ↗
+                    </a>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+
+            {% empty %}
+
+            <div class="col-span-full text-center py-16">
+
+                <h3 class="text-xl font-semibold text-charcoal">
+                    Projects Coming Soon
+                </h3>
+
+                <p class="text-gray-500 mt-2">
+                    New projects will be added here.
+                </p>
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= SCHOOLCONNECT AI SHOWCASE ================= -->
+<section class="py-24 bg-ivory">
+
+    <div class="max-w-7xl mx-auto px-6">
+
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+            <!-- LEFT CONTENT -->
+            <div>
+
+                <p class="text-terracotta uppercase tracking-widest font-semibold text-sm mb-3">
+                    Featured AI Application
+                </p>
+
+                <span class="inline-block text-xs font-semibold px-3 py-2 rounded-full bg-orange-100 text-orange-700 mb-5">
+                    In Development
+                </span>
+
+                <h2 class="text-4xl md:text-5xl font-bold leading-tight">
+                    Meet
+                    <span class="text-terracotta">SchoolConnect AI.</span>
+                </h2>
+
+                <p class="text-gray-600 text-lg leading-relaxed mt-7">
+                    An AI-powered school voice assistant designed to
+                    handle inbound conversations with parents,
+                    students and school staff through natural
+                    Hindi, English and Hinglish interactions.
+                </p>
+
+                <p class="text-gray-600 leading-relaxed mt-5">
+                    Built around a multi-agent architecture with
+                    LangGraph, Retrieval-Augmented Generation,
+                    FastAPI and a school knowledge base to support
+                    information retrieval and administrative
+                    assistance.
+                </p>
+
+
+                <div class="flex flex-wrap gap-2 mt-8">
+
+                    <span class="bg-sage px-4 py-2 rounded-full text-sm">Voice AI</span>
+                    <span class="bg-sage px-4 py-2 rounded-full text-sm">LangGraph</span>
+                    <span class="bg-sage px-4 py-2 rounded-full text-sm">RAG</span>
+                    <span class="bg-sage px-4 py-2 rounded-full text-sm">FastAPI</span>
+                    <span class="bg-sage px-4 py-2 rounded-full text-sm">PostgreSQL</span>
+                    <span class="bg-sage px-4 py-2 rounded-full text-sm">React</span>
+
+                </div>
+
+
+                <div class="mt-10">
+
+                    <a href="https://github.com/siddhant754962"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="inline-block bg-charcoal text-white px-7 py-4 rounded-full hover:bg-terracotta transition">
+                        Explore GitHub ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT VISUAL -->
+            <div class="bg-sage rounded-3xl p-8 md:p-12">
+
+                <div class="bg-ivory rounded-2xl p-7 shadow-sm">
+
+                    <div class="flex items-center gap-3 mb-8">
+
+                        <div class="w-12 h-12 bg-terracotta rounded-full flex items-center justify-center text-white text-xl">
+                            ☎
+                        </div>
+
+                        <div>
+
+                            <h3 class="font-bold text-lg">
+                                SchoolConnect AI
+                            </h3>
+
+                            <p class="text-sm text-gray-500">
+                                Intelligent Voice Assistant
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="space-y-4">
+
+                        <div class="bg-sage p-4 rounded-xl rounded-tl-none max-w-xs">
+
+                            <p class="text-xs text-gray-500 mb-1">
+                                Parent
+                            </p>
+
+                            <p class="text-sm">
+                                School ka timing kya hai?
+                            </p>
+
+                        </div>
+
+
+                        <div class="bg-white border p-4 rounded-xl rounded-tr-none ml-auto max-w-xs">
+
+                            <p class="text-xs text-terracotta mb-1">
+                                SchoolConnect AI
+                            </p>
+
+                            <p class="text-sm">
+                                Namaste! Main school ki verified
+                                information ke basis par aapki
+                                help kar sakta hoon.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="mt-8 pt-6 border-t border-gray-200">
+
+                        <p class="text-xs uppercase tracking-widest text-gray-500 mb-4">
+                            System Capabilities
+                        </p>
+
+                        <div class="grid grid-cols-2 gap-4">
+
+                            <div>
+                                <p class="font-bold text-lg">Hindi</p>
+                                <p class="text-xs text-gray-500">Voice interaction</p>
+                            </div>
+
+                            <div>
+                                <p class="font-bold text-lg">Multi-Agent</p>
+                                <p class="text-xs text-gray-500">Task orchestration</p>
+                            </div>
+
+                            <div>
+                                <p class="font-bold text-lg">RAG</p>
+                                <p class="text-xs text-gray-500">Knowledge retrieval</p>
+                            </div>
+
+                            <div>
+                                <p class="font-bold text-lg">Human Review</p>
+                                <p class="text-xs text-gray-500">Uncertain responses</p>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= CONTACT SECTION ================= -->
+<section id="contact" class="py-24 px-6 bg-sage/40">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="max-w-3xl mx-auto text-center mb-14">
+
+            <p class="text-terracotta font-semibold uppercase tracking-[3px] text-sm mb-4">
+                Get In Touch
+            </p>
+
+            <h2 class="text-4xl md:text-6xl font-bold text-charcoal mb-6">
+                Let's Build Something
+                <span class="text-terracotta">Intelligent.</span>
+            </h2>
+
+            <p class="text-gray-600 text-lg leading-relaxed">
+                I'm open to opportunities in AI Engineering, Generative AI,
+                Agentic AI, and Machine Learning. Let's connect and create
+                something meaningful together.
+            </p>
+
+        </div>
+
+
+        <div class="grid md:grid-cols-2 gap-12 items-start">
+
+
+            <!-- LEFT CONTACT INFORMATION -->
+            <div class="py-6">
+
+                <h3 class="text-2xl font-bold text-charcoal mb-5">
+                    Let's Connect
+                </h3>
+
+                <p class="text-gray-600 leading-relaxed mb-8">
+                    Have a project idea, job opportunity, collaboration
+                    proposal or just want to discuss AI? Send me a message.
+                </p>
+
+
+                <div class="space-y-5">
+
+                    <a href="https://github.com/siddhant754962"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="flex items-center gap-4 group">
+
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-xl">
+                            ⌘
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-charcoal">
+                                GitHub
+                            </p>
+
+                            <p class="text-sm text-gray-500 group-hover:text-terracotta">
+                                View my projects ↗
+                            </p>
+                        </div>
+
+                    </a>
+
+
+                    <a href="https://www.linkedin.com/in/siddhnat-kumar-patel-699b8a251"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       class="flex items-center gap-4 group">
+
+                        <div class="w-12 h-12 bg-white rounded-xl flex items-center justify-center text-xl">
+                            in
+                        </div>
+
+                        <div>
+                            <p class="font-semibold text-charcoal">
+                                LinkedIn
+                            </p>
+
+                            <p class="text-sm text-gray-500 group-hover:text-terracotta">
+                                Connect professionally ↗
+                            </p>
+                        </div>
+
+                    </a>
+
+                </div>
+
+
+                <div class="mt-12 p-6 bg-ivory rounded-2xl">
+
+                    <p class="text-sm text-gray-500 mb-2">
+                        Current Availability
+                    </p>
+
+                    <p class="font-bold text-charcoal flex items-center gap-2">
+                        <span class="w-2 h-2 bg-green-600 rounded-full"></span>
+                        Open to Opportunities
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT CONTACT FORM -->
+            <div class="bg-white rounded-3xl p-7 md:p-10 shadow-sm border border-gray-100">
+
+                <h3 class="text-2xl font-bold text-charcoal mb-2">
+                    Send Me a Message
+                </h3>
+
+                <p class="text-gray-500 text-sm mb-8">
+                    Fill out the form and I'll get back to you.
+                </p>
+
+
+                <!-- DJANGO SUCCESS AND ERROR MESSAGES -->
+                {% if messages %}
+
+                    {% for message in messages %}
+
+                    <div class="mb-5 p-4 rounded-xl text-sm
+                        {% if message.tags == 'success' %}
+                            bg-green-100 text-green-700
+                        {% else %}
+                            bg-red-100 text-red-700
+                        {% endif %}">
+
+                        {{ message }}
+
+                    </div>
+
+                    {% endfor %}
+
+                {% endif %}
+
+
+                <form method="POST"
+                      action="{% url 'submit_contact' %}"
+                      class="space-y-5">
+
+                    {% csrf_token %}
+
+
+                    <div>
+
+                        <label class="block text-sm font-semibold text-charcoal mb-2">
+                            Your Name
+                        </label>
+
+                        <input
+                            type="text"
+                            name="name"
+                            placeholder="Enter your full name"
+                            maxlength="100"
+                            required
+                            class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta transition"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="block text-sm font-semibold text-charcoal mb-2">
+                            Email Address
+                        </label>
+
+                        <input
+                            type="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            required
+                            class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta transition"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="block text-sm font-semibold text-charcoal mb-2">
+                            Subject
+                        </label>
+
+                        <input
+                            type="text"
+                            name="subject"
+                            placeholder="What would you like to discuss?"
+                            maxlength="200"
+                            required
+                            class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta transition"
+                        >
+
+                    </div>
+
+
+                    <div>
+
+                        <label class="block text-sm font-semibold text-charcoal mb-2">
+                            Your Message
+                        </label>
+
+                        <textarea
+                            name="message"
+                            rows="5"
+                            placeholder="Write your message here..."
+                            required
+                            class="w-full border border-gray-200 rounded-xl px-4 py-3 outline-none focus:border-terracotta focus:ring-1 focus:ring-terracotta transition resize-none"
+                        ></textarea>
+
+                    </div>
+
+
+                    <button
+                        type="submit"
+                        class="w-full bg-charcoal text-white py-4 rounded-xl font-semibold hover:bg-terracotta transition duration-300">
+
+                        Send Message →
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- ================= FOOTER ================= -->
+<footer class="bg-charcoal text-white px-6 py-10">
+
+    <div class="max-w-7xl mx-auto">
+
+        <div class="flex flex-col md:flex-row justify-between items-center gap-6">
+
+
+            <!-- BRAND -->
+            <div class="text-center md:text-left">
+
+                <a href="#home" class="text-2xl font-bold tracking-tight">
+                    Siddhant<span class="text-terracotta">.</span>
+                </a>
+
+                <p class="text-gray-400 text-sm mt-2">
+                    AI Engineer | GenAI Developer
+                </p>
+
+            </div>
+
+
+            <!-- FOOTER NAVIGATION -->
+            <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-300">
+
+                <a href="#home" class="hover:text-terracotta transition">Home</a>
+                <a href="#about" class="hover:text-terracotta transition">About</a>
+                <a href="#skills" class="hover:text-terracotta transition">Skills</a>
+                <a href="#projects" class="hover:text-terracotta transition">Projects</a>
+                <a href="#contact" class="hover:text-terracotta transition">Contact</a>
+
+            </div>
+
+
+            <!-- SOCIAL LINKS -->
+            <div class="flex gap-5 text-sm">
+
+                <a href="https://github.com/siddhant754962"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="text-gray-300 hover:text-terracotta transition">
+                    GitHub ↗
+                </a>
+
+                <a href="https://www.linkedin.com/in/siddhnat-kumar-patel-699b8a251"
+                   target="_blank"
+                   rel="noopener noreferrer"
+                   class="text-gray-300 hover:text-terracotta transition">
+                    LinkedIn ↗
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <div class="border-t border-gray-700 mt-8 pt-6 text-center">
+
+            <p class="text-gray-400 text-sm">
+                © {% now "Y" %} Siddhant Kumar Patel. All rights reserved.
+            </p>
+
+        </div>
+
+    </div>
+
+</footer>
+
+{% endblock %}
