@@ -1,0 +1,228 @@
+[
+{
+  "model": "core.project",
+  "pk": 1,
+  "fields": {
+    "title": "AgentVerse AI",
+    "subtitle": "Multi-Agent Research & Fact-Checking System",
+    "description": "An AI-powered research and fact-checking system built with LangGraph and RAG. It searches for relevant evidence, evaluates claims, and classifies findings as supported, contradicted, or insufficiently supported. Uses conditional routing and bounded retries to improve research workflows.",
+    "technologies": "Python, LangGraph, RAG, ChromaDB, Sentence Transformers, Tavily, Streamlit",
+    "github_url": "https://github.com/siddhant754962/AgentVerse-AI",
+    "live_url": "",
+    "status": "completed",
+    "featured": false,
+    "created_at": "2026-12-13T11:01:10.416Z"
+  }
+},
+{
+  "model": "core.project",
+  "pk": 2,
+  "fields": {
+    "title": "SiddhantEdu",
+    "subtitle": "AI-Powered Email Customer Support Agent",
+    "description": "An automated AI email support agent built using n8n and Google Gemini. It monitors incoming Gmail messages, retrieves relevant information using RAG with Gemini embeddings and Pinecone, and generates knowledge-grounded replies directly in the original email thread.",
+    "technologies": "n8n, Google Gemini, Pinecone, RAG, Gmail API, Gemini Embeddings",
+    "github_url": "",
+    "live_url": "",
+    "status": "completed",
+    "featured": false,
+    "created_at": "2026-12-13T11:07:17.178Z"
+  }
+},
+{
+  "model": "core.project",
+  "pk": 3,
+  "fields": {
+    "title": "ResearchMind",
+    "subtitle": "Multi-Agent AI Research Assistant",
+    "description": "An AI-powered research assistant that uses multiple specialized agents including Search, Reader, Writer, and Critic. It gathers information from web sources, analyzes content, evaluates research quality, and generates structured reports with downloadable Markdown output.",
+    "technologies": "Python, LangChain, OpenRouter, Tavily, Requests, BeautifulSoup, Streamlit",
+    "github_url": "",
+    "live_url": "",
+    "status": "completed",
+    "featured": false,
+    "created_at": "2026-12-13T11:09:05.472Z"
+  }
+},
+{
+  "model": "core.project",
+  "pk": 4,
+  "fields": {
+    "title": "PinkPaper AI",
+    "subtitle": "LangGraph Technical Blog-Writing Agent",
+    "description": "An AI-powered technical blog-writing assistant built with LangGraph. It plans blog content, researches relevant information, generates sections using an LLM, and produces structured articles with source citations. Users can generate and download the final content in Markdown format.",
+    "technologies": "Python, LangGraph, LangChain, Groq, Tavily, Streamlit",
+    "github_url": "",
+    "live_url": "",
+    "status": "completed",
+    "featured": false,
+    "created_at": "2026-12-13T11:10:17.124Z"
+  }
+},
+{
+  "model": "core.project",
+  "pk": 5,
+  "fields": {
+    "title": "Text-to-SQL Engine",
+    "subtitle": "LLM Evaluation on Cricket Data",
+    "description": "A natural-language-to-SQL evaluation project using cricket data from ESPN Cricinfo. It evaluates LLM-generated SQL queries against a 20-question golden dataset using execution-based evaluation. The system considers practical business constraints including a monthly budget of ₹5 lakh and a target response time of 2–3 seconds.",
+    "technologies": "Python, SQL, LLMs, ESPN Cricinfo Data, Evaluation Framework",
+    "github_url": "",
+    "live_url": "",
+    "status": "completed",
+    "featured": false,
+    "created_at": "2026-12-13T11:12:04.891Z"
+  }
+},
+{
+  "model": "core.project",
+  "pk": 6,
+  "fields": {
+    "title": "Insurance Premium Prediction API",
+    "subtitle": "Machine Learning Model Deployment on AWS",
+    "description": "A machine learning application that predicts insurance premium-related outcomes using a trained Scikit-learn model. It exposes prediction functionality through a FastAPI backend with Pydantic validation and is packaged using Docker for deployment on AWS EC2.",
+    "technologies": "Python, Scikit-learn, FastAPI, Pydantic, Docker, AWS EC2, Docker Hub",
+    "github_url": "",
+    "live_url": "",
+    "status": "completed",
+    "featured": false,
+    "created_at": "2026-12-13T11:13:24.742Z"
+  }
+},
+{
+  "model": "core.project",
+  "pk": 7,
+  "fields": {
+    "title": "SchoolConnect AI",
+    "subtitle": "Multilingual AI-Powered School Voice Assistant",
+    "description": "An AI-powered school communication assistant designed to handle incoming parent, student, and staff queries in Hindi, English, and Hinglish. It uses Retrieval-Augmented Generation (RAG) to retrieve information from school handbooks and LangGraph multi-agent workflows to handle different query categories. The system includes a FastAPI backend and a React dashboard, with human review for unsupported answers. Currently under development.",
+    "technologies": "Python, FastAPI, LangGraph, RAG, ChromaDB, PostgreSQL, React, SQLite",
+    "github_url": "",
+    "live_url": "",
+    "status": "in_progress",
+    "featured": false,
+    "created_at": "2026-12-13T11:16:07.762Z"
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 1,
+  "fields": {
+    "category": "Programming & Backend",
+    "name": "Python",
+    "proficiency": 90,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 2,
+  "fields": {
+    "category": "Programming & Backend",
+    "name": "FastAPI",
+    "proficiency": 80,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 3,
+  "fields": {
+    "category": "Programming & Backend",
+    "name": "SQL",
+    "proficiency": 85,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 4,
+  "fields": {
+    "category": "Generative AI & LLMs",
+    "name": "LangChain",
+    "proficiency": 83,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 5,
+  "fields": {
+    "category": "Generative AI & LLMs",
+    "name": "LangGraph",
+    "proficiency": 80,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 6,
+  "fields": {
+    "category": "Generative AI & LLMs",
+    "name": "RAG",
+    "proficiency": 80,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 7,
+  "fields": {
+    "category": "Generative AI & LLMs",
+    "name": "RAG",
+    "proficiency": 80,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 8,
+  "fields": {
+    "category": "Generative AI & LLMs",
+    "name": "LLM Engineering",
+    "proficiency": 80,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 9,
+  "fields": {
+    "category": "RAG & Vector Databases",
+    "name": "ChromaDB",
+    "proficiency": 80,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 10,
+  "fields": {
+    "category": "RAG & Vector Databases",
+    "name": "Pinecone",
+    "proficiency": 80,
+    "order": 0
+  }
+},
+{
+  "model": "core.skill",
+  "pk": 11,
+  "fields": {
+    "category": "Automation & Integration",
+    "name": "n8n",
+    "proficiency": 80,
+    "order": 0
+  }
+},
+{
+  "model": "core.education",
+  "pk": 1,
+  "fields": {
+    "degree": "B.Tech",
+    "institution": "Guru Jambheshwar University of Science and Technology",
+    "specialization": "Computer Science – Information Technology",
+    "passing_year": "2026",
+    "description": "Bachelor of Technology in Computer Science with specialization in Information Technology."
+  }
+}
+]
